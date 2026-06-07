@@ -35,11 +35,21 @@ python3 test_factors.py
 ```
 
 The mock fixtures cover four cases that resolve to CRITICAL, HIGH, MEDIUM and LOW.
+Mock mode and the tests need only Python 3: boto3 is imported lazily and is
+required only for real AWS calls.
 
 ## Against real infrastructure
 
-See `terraform/README.md`: `terraform apply` creates the four instances, then the
-same validator runs without `--mock`. This runs in your own AWS account (a few
+Real mode needs boto3, so set up the environment first:
+
+```bash
+cd validator
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Then see `terraform/README.md`: `terraform apply` creates the four instances, and
+the same validator runs without `--mock`. This runs in your own AWS account (a few
 cents on the cheapest Lightsail bundle). Always `terraform destroy` when finished.
 
 ## Design summary
