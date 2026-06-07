@@ -1,0 +1,192 @@
+[
+  {
+    "resource": "eu-north-1/crit-ssh-prod",
+    "public_ip": "13.51.0.10",
+    "base_severity": "HIGH",
+    "applied_factors": [
+      {
+        "name": "admin_port_public",
+        "delta": 1,
+        "evidence": [
+          {
+            "port": "22",
+            "protocol": "tcp",
+            "class": "admin",
+            "reason": "SSH port exposed to the public"
+          }
+        ]
+      },
+      {
+        "name": "admin_world_reachable",
+        "delta": 1,
+        "evidence": [
+          {
+            "port": "22",
+            "source_cidr": [
+              "0.0.0.0/0",
+              "::/0"
+            ],
+            "note": "admin port open to the entire internet"
+          }
+        ]
+      },
+      {
+        "name": "prod_or_sensitive",
+        "delta": 1,
+        "evidence": {
+          "matched_tags": {
+            "env": "prod"
+          }
+        }
+      },
+      {
+        "name": "long_public_exposure",
+        "delta": 1,
+        "evidence": {
+          "public_since_proxy": "2024-01-15",
+          "age_days": 874,
+          "note": "createdAt used as a proxy; exact port-open time would come from cloudtrail:LookupEvents"
+        }
+      }
+    ],
+    "total_delta": 4,
+    "final_severity": "CRITICAL",
+    "explanation": [
+      "admin_port_public: An admin/data/cleartext port is publicly exposed (+1)",
+      "admin_world_reachable: A sensitive port is reachable from the entire internet (+1)",
+      "prod_or_sensitive: Workload is tagged production/sensitive (+1)",
+      "long_public_exposure: Instance has existed (and been public) for 874 days (+1)",
+      "Final: HIGH -> CRITICAL (total delta +4)"
+    ]
+  },
+  {
+    "resource": "eu-north-1/web-prod",
+    "public_ip": "13.51.0.11",
+    "base_severity": "HIGH",
+    "applied_factors": [
+      {
+        "name": "web_only_public",
+        "delta": -1,
+        "evidence": [
+          {
+            "port": "443",
+            "protocol": "tcp",
+            "class": "web"
+          },
+          {
+            "port": "80",
+            "protocol": "tcp",
+            "class": "web"
+          }
+        ]
+      },
+      {
+        "name": "prod_or_sensitive",
+        "delta": 1,
+        "evidence": {
+          "matched_tags": {
+            "env": "prod"
+          }
+        }
+      }
+    ],
+    "total_delta": 0,
+    "final_severity": "HIGH",
+    "explanation": [
+      "web_only_public: Only standard web ports are publicly exposed (expected for a web server) (-1)",
+      "prod_or_sensitive: Workload is tagged production/sensitive (+1)",
+      "Final: HIGH -> HIGH (total delta +0)"
+    ]
+  },
+  {
+    "resource": "eu-north-1/scoped-ssh-dev",
+    "public_ip": "13.51.0.12",
+    "base_severity": "HIGH",
+    "applied_factors": [
+      {
+        "name": "admin_port_public",
+        "delta": 1,
+        "evidence": [
+          {
+            "port": "22",
+            "protocol": "tcp",
+            "class": "admin",
+            "reason": "SSH port exposed to the public"
+          }
+        ]
+      },
+      {
+        "name": "admin_cidr_restricted",
+        "delta": -1,
+        "evidence": [
+          {
+            "port": "22",
+            "source_cidr": [
+              "203.0.113.10/32"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "nonprod",
+        "delta": -1,
+        "evidence": {
+          "matched_tags": {
+            "env": "dev"
+          }
+        }
+      }
+    ],
+    "total_delta": -1,
+    "final_severity": "MEDIUM",
+    "explanation": [
+      "admin_port_public: An admin/data/cleartext port is publicly exposed (+1)",
+      "admin_cidr_restricted: All sensitive ports are restricted to specific CIDRs (-1)",
+      "nonprod: Workload is tagged non-production (-1)",
+      "Final: HIGH -> MEDIUM (total delta -1)"
+    ]
+  },
+  {
+    "resource": "eu-north-1/stopped-web-dev",
+    "public_ip": "13.51.0.13",
+    "base_severity": "HIGH",
+    "applied_factors": [
+      {
+        "name": "web_only_public",
+        "delta": -1,
+        "evidence": [
+          {
+            "port": "443",
+            "protocol": "tcp",
+            "class": "web"
+          }
+        ]
+      },
+      {
+        "name": "instance_stopped",
+        "delta": -2,
+        "evidence": {
+          "state": "stopped",
+          "reachable_now": false
+        }
+      },
+      {
+        "name": "nonprod",
+        "delta": -1,
+        "evidence": {
+          "matched_tags": {
+            "env": "dev"
+          }
+        }
+      }
+    ],
+    "total_delta": -4,
+    "final_severity": "LOW",
+    "explanation": [
+      "web_only_public: Only standard web ports are publicly exposed (expected for a web server) (-1)",
+      "instance_stopped: Instance is stopped and not network-reachable (-2)",
+      "nonprod: Workload is tagged non-production (-1)",
+      "Final: HIGH -> LOW (total delta -4)"
+    ]
+  }
+]

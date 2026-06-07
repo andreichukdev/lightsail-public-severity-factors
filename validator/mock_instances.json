@@ -1,0 +1,53 @@
+[
+  {
+    "name": "crit-ssh-prod",
+    "location": {"regionName": "eu-north-1", "availabilityZone": "eu-north-1a"},
+    "state": {"code": 16, "name": "running"},
+    "publicIpAddress": "13.51.0.10",
+    "isStaticIp": true,
+    "createdAt": "2024-01-15T10:00:00+00:00",
+    "tags": [{"key": "env", "value": "prod"}],
+    "networking": {"ports": [
+      {"fromPort": 22, "toPort": 22, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": ["::/0"]},
+      {"fromPort": 443, "toPort": 443, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": []}
+    ]}
+  },
+  {
+    "name": "web-prod",
+    "location": {"regionName": "eu-north-1", "availabilityZone": "eu-north-1a"},
+    "state": {"code": 16, "name": "running"},
+    "publicIpAddress": "13.51.0.11",
+    "isStaticIp": false,
+    "createdAt": "2026-05-20T10:00:00+00:00",
+    "tags": [{"key": "env", "value": "prod"}],
+    "networking": {"ports": [
+      {"fromPort": 443, "toPort": 443, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": []},
+      {"fromPort": 80, "toPort": 80, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": []}
+    ]}
+  },
+  {
+    "name": "scoped-ssh-dev",
+    "location": {"regionName": "eu-north-1", "availabilityZone": "eu-north-1a"},
+    "state": {"code": 16, "name": "running"},
+    "publicIpAddress": "13.51.0.12",
+    "isStaticIp": false,
+    "createdAt": "2026-05-25T10:00:00+00:00",
+    "tags": [{"key": "env", "value": "dev"}],
+    "networking": {"ports": [
+      {"fromPort": 22, "toPort": 22, "protocol": "tcp", "accessFrom": "203.0.113.10/32", "accessType": "public", "cidrs": ["203.0.113.10/32"], "ipv6Cidrs": []},
+      {"fromPort": 443, "toPort": 443, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": []}
+    ]}
+  },
+  {
+    "name": "stopped-web-dev",
+    "location": {"regionName": "eu-north-1", "availabilityZone": "eu-north-1a"},
+    "state": {"code": 80, "name": "stopped"},
+    "publicIpAddress": "13.51.0.13",
+    "isStaticIp": false,
+    "createdAt": "2026-05-28T10:00:00+00:00",
+    "tags": [{"key": "env", "value": "dev"}],
+    "networking": {"ports": [
+      {"fromPort": 443, "toPort": 443, "protocol": "tcp", "accessFrom": "Anywhere (0.0.0.0/0)", "accessType": "public", "cidrs": ["0.0.0.0/0"], "ipv6Cidrs": []}
+    ]}
+  }
+]

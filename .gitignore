@@ -1,0 +1,17 @@
+# Python
+validator/venv/
+__pycache__/
+*.pyc
+
+# Terraform (local state and provider cache — не комітимо)
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+
+# macOS
+.DS_Store
+
+.history/*
+
+
+
